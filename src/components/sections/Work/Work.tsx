@@ -27,13 +27,23 @@ export type Project = {
   categories: Category[];
   description: string;
   isConcept?: boolean;
+  client?: string;
+  location?: string;
+  year?: string;
+  services?: string[];
+  whatWeDid?: string[];
+  testimonial?: { quote: string; name: string; role: string };
+  /* Optional long-form case study copy. Fill only with confirmed facts; empty fields stay hidden. */
+  caseStudy?: { challenge?: string; approach?: string; outcome?: string; stack?: string[] };
   liveUrl: string | null;
   screenshots: { src: string; alt: string; caption: string }[];
 };
 
 /* The homepage slider shows the projects with photographic artwork. Content lives in one place
    (src/app/work/projects.ts), shared with the /work page: replace concepts there with real work. */
-const featured = workProjects.filter((project) => !project.image.endsWith(".svg"));
+const featured = workProjects
+  .filter((project) => !project.image.endsWith(".svg"))
+  .sort((a, b) => Number(b.id === "kismet") - Number(a.id === "kismet"));
 const pad = (n: number) => String(n).padStart(2, "0");
 const typeLabel = (project: Project) => project.type.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 

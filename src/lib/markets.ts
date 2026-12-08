@@ -7,6 +7,10 @@ export type Market = {
   locale: string;
   country: string;
   countryCode: string;
+  /** City pages sit under a country: they stay out of the hreflang cluster. */
+  city?: string;
+  /** Case study ids to show as proof; real clients only. */
+  related?: string[];
   name: string;
   title: string;
   description: string;
@@ -173,6 +177,92 @@ export const markets: Market[] = [
       { question: "Can you work with us remotely from Kuwait?", answer: "Yes. Our process is built for remote collaboration, with scheduled calls in Kuwaiti hours, shared design files, and staging links for every review." },
     ],
     cta: "Start a Kuwait project", labels: { why: "Why Kuwaiti brands choose ALYOXA", faq: "Questions from Kuwaiti clients", services: servicesEn, contact: "Tell us about your project" },
+  },
+  {
+    slug: "london", path: "/web-design-agency/london", lang: "en", locale: "en_GB", country: "United Kingdom", countryCode: "GB", city: "London",
+    related: ["headed-there-anyway", "kismet", "photolah"],
+    name: "Web design agency for London brands",
+    title: "Web Design Agency London | Bespoke Websites & Branding | ALYOXA",
+    description: "Bespoke website design, branding, and interactive web experiences for London startups and brands. Senior team, fixed GBP pricing, UK phone line, and UK GDPR-ready builds.",
+    eyebrow: "London / Web design agency",
+    heading: ["Websites that hold their own", "in London."],
+    intro: "London is one of the most crowded markets in the world for attention. Fintech, fashion, hospitality and SaaS brands all compete for the same few seconds on a homepage. ALYOXA designs and builds bespoke websites and brand identities for London companies that need to stand out quickly and convert the visitors they win.",
+    sections: [
+      { title: "Agency quality without agency overhead", text: "London agency day rates often pay for the office as much as the work. We are an independent studio: the senior designers and engineers on your first call are the people who build your site, on a fixed GBP quote with milestone billing." },
+      { title: "Built for London's sectors", text: "Fintech and professional services need trust and clarity, hospitality and retail need atmosphere and fast booking, startups need to look investor-ready before the next round. We shape structure, copy hierarchy and motion around how your specific buyers decide." },
+      { title: "UK GDPR, PECR and accessibility handled", text: "Consent-first analytics, clean enquiry forms and WCAG 2.2 AA accessibility are part of every build, so your site is ready for compliance reviews, procurement checklists and public sector tenders." },
+      { title: "Easy to reach", text: "A UK phone line and WhatsApp, calls in London working hours, shared Figma files and staging links you can review on the Tube. Most marketing sites launch in six to ten weeks." },
+    ],
+    faqs: [
+      { question: "How much does a bespoke website cost in London?", answer: "It depends on scope: a focused marketing site costs far less than a full brand and web programme. We give a fixed GBP quote after a short discovery call, so you know the full cost before work starts, with no day-rate surprises." },
+      { question: "Do you meet London clients in person?", answer: "We work remotely, which keeps costs down and lets us move quickly. Projects run on scheduled video calls in UK hours, async design reviews and a single point of contact from brief to launch." },
+      { question: "Can you redesign our existing website?", answer: "Yes. We audit what works today (content, rankings, conversions), keep what earns its place, and redesign the rest, with redirects planned so you do not lose search traffic at launch." },
+    ],
+    cta: "Start a London project", labels: { why: "Why London brands work with ALYOXA", faq: "Questions from London clients", services: servicesEn, contact: "Tell us about your London project" },
+  },
+  {
+    slug: "new-york", path: "/web-design-agency/new-york", lang: "en", locale: "en_US", country: "United States", countryCode: "US", city: "New York",
+    related: ["headed-there-anyway", "kismet", "literary-labor", "my-lux-properties"],
+    name: "Web design agency for New York brands",
+    title: "Web Design Agency New York | Custom Websites & Branding | ALYOXA",
+    description: "Custom website design, branding, and interactive 3D web experiences for New York startups and brands. Senior team, fixed USD pricing, ADA-ready builds, calls in Eastern time.",
+    eyebrow: "New York / Web design agency",
+    heading: ["Websites built for", "New York pace."],
+    intro: "New York buyers decide fast and expect a brand to look the part. ALYOXA designs and builds custom websites, brand identities and interactive experiences for New York startups, agencies, real estate, hospitality and media brands, and we have shipped work for US clients from marketplaces to e-commerce.",
+    sections: [
+      { title: "Proof from real US projects", text: "We have built a PWA marketplace for Headed There Anyway, fixed and extended e-commerce for Kismet including Stripe payments, created a brand and website for Literary Labor, and designed a luxury rental site for My Lux Properties. Every case study is linked below." },
+      { title: "ADA and WCAG 2.2 AA from the first wireframe", text: "New York has some of the highest volumes of website accessibility lawsuits in the US. We design and test against WCAG 2.2 AA (keyboard paths, contrast, screen readers, reduced motion), so ambitious design never becomes legal exposure." },
+      { title: "Eastern-time collaboration", text: "Weekly calls on New York mornings, async reviews in shared Figma files and staging links, and one point of contact. Quotes and invoices in USD, fixed before work starts." },
+      { title: "Built to convert, not just impress", text: "Clear positioning, social proof and a short path to a call, demo or booking, measured with privacy-aware analytics. Motion and 3D are used where they help the story, and kept fast on mobile." },
+    ],
+    faqs: [
+      { question: "How much does a custom website cost in New York?", answer: "New York agency rates are among the highest in the country. As an independent studio we quote a fixed USD price after a short discovery call, typically well below big-agency rates for senior-level work." },
+      { question: "Do you work with New York startups remotely?", answer: "Yes. Our process is fully remote, with scheduled calls in Eastern time, async reviews and staging links, so working with us feels like having an in-house team." },
+      { question: "Can you build e-commerce and payments?", answer: "Yes. We have integrated Stripe alongside PayPal for a US e-commerce client and build checkout flows, booking systems and web apps as well as marketing sites." },
+    ],
+    cta: "Start a New York project", labels: { why: "Why New York brands work with ALYOXA", faq: "Questions from New York clients", services: servicesEn, contact: "Tell us about your New York project" },
+  },
+  {
+    slug: "riyadh", path: "/web-design-agency/riyadh", lang: "en", locale: "en_SA", country: "Saudi Arabia", countryCode: "SA", city: "Riyadh",
+    name: "Web design agency in Riyadh",
+    title: "Web Design Agency Riyadh | Custom Website Design KSA | ALYOXA",
+    description: "Custom website design and development in Riyadh: bilingual Arabic and English websites, brand identity, and UX design for Riyadh companies. PDPL-aware, mobile-first, fixed SAR pricing.",
+    eyebrow: "Riyadh / Web design agency",
+    heading: ["Custom website design", "for Riyadh."],
+    intro: "Riyadh is growing faster than almost any capital in the region, with new companies, giga-project suppliers, hospitality and fintech all competing for attention. ALYOXA designs and builds custom websites, brand identities and digital experiences for Riyadh businesses, bilingual from the start.",
+    sections: [
+      { title: "Arabic and English, designed together", text: "We design both languages at the same time, not Arabic as an afterthought: true right-to-left layouts, Arabic typography that matches your brand, and navigation that works naturally in each language." },
+      { title: "Mobile-first for Saudi users", text: "Saudi Arabia has some of the highest smartphone usage in the world. Every page is designed for the phone first, with fast loading, thumb-friendly forms and WhatsApp contact where your customers expect it." },
+      { title: "PDPL-aware builds", text: "Saudi Arabia's Personal Data Protection Law shapes how sites collect and store data. We set up forms, consent and analytics to collect only what you need, with clear privacy information in both languages." },
+      { title: "Fits the Saudi working week", text: "Calls scheduled Sunday to Thursday in Riyadh time, async reviews on staging links, and fixed quotes in SAR or USD agreed before work begins." },
+    ],
+    faqs: [
+      { question: "How much does website design cost in Riyadh?", answer: "Cost depends on scope, languages and features. We quote a fixed price in SAR or USD after a short discovery call, so the budget is agreed before any work starts." },
+      { question: "Do you build bilingual Arabic and English websites?", answer: "Yes. Bilingual sites are our default for Saudi clients, with proper right-to-left layouts and Arabic typography, not machine-translated copies." },
+      { question: "Do you work with companies outside Riyadh?", answer: "Yes. We work remotely with companies in Riyadh, Jeddah, Dammam and across the Kingdom." },
+    ],
+    cta: "Start a Riyadh project", labels: { why: "Why Riyadh companies work with ALYOXA", faq: "Questions from Riyadh clients", services: servicesEn, contact: "Tell us about your Riyadh project" },
+  },
+  {
+    slug: "dubai", path: "/web-design-agency/dubai", lang: "en", locale: "en_AE", country: "United Arab Emirates", countryCode: "AE", city: "Dubai",
+    name: "Web design agency in Dubai",
+    title: "Web Design Agency Dubai | Luxury Websites & Branding | ALYOXA",
+    description: "Premium website design, branding, and interactive 3D web experiences for Dubai brands in real estate, hospitality, retail, and startups. Bilingual, mobile-first, fixed AED pricing.",
+    eyebrow: "Dubai / Web design agency",
+    heading: ["Premium websites", "for Dubai brands."],
+    intro: "In Dubai, a website is often the first viewing: for a property, a hotel, a restaurant or a new venture. ALYOXA designs and builds premium websites, brand identities and immersive digital experiences for Dubai brands that need to feel world-class from the first scroll.",
+    sections: [
+      { title: "Luxury that loads fast", text: "Real estate, hospitality and retail in Dubai sell on atmosphere. We use large imagery, motion and 3D where they add to the story, and engineer them to stay fast on mobile, because a beautiful site that loads slowly loses the lead." },
+      { title: "Real estate and hospitality experience", text: "We designed a luxury vacation rental website for My Lux Properties, presenting curated homes across several locations with clear paths to book. The same thinking applies to Dubai developments, hotels and holiday homes." },
+      { title: "Bilingual and international", text: "Dubai audiences are global. We build in English and Arabic with proper right-to-left layouts, and plan content for international buyers and investors as well as local customers." },
+      { title: "UAE data rules and clear pricing", text: "Forms, consent and analytics set up with the UAE's PDPL in mind, calls in Gulf Standard Time, and fixed quotes in AED or USD agreed before work begins." },
+    ],
+    faqs: [
+      { question: "How much does a website cost in Dubai?", answer: "It depends on scope, languages and features such as listings or booking. We quote a fixed price in AED or USD after a short discovery call." },
+      { question: "Can you build real estate and property websites?", answer: "Yes. We have designed a luxury rental website with property collections by location, and we build listing pages, enquiry flows and investor-facing content." },
+      { question: "Do you work with businesses across the UAE?", answer: "Yes. We work remotely with clients in Dubai, Abu Dhabi, Sharjah and across the Emirates." },
+    ],
+    cta: "Start a Dubai project", labels: { why: "Why Dubai brands work with ALYOXA", faq: "Questions from Dubai clients", services: servicesEn, contact: "Tell us about your Dubai project" },
   },
   {
     slug: "france", path: "/fr/agence-web-creative", lang: "fr", locale: "fr_FR", country: "France", countryCode: "FR",

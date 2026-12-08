@@ -31,6 +31,7 @@
 .hero__title-line--four { margin-left: 47%; font-weight: 400; font-style: italic; letter-spacing: -.045em; }
 .hero__headline-mask { position: absolute; z-index: 7; inset: 0; pointer-events: none; clip-path: polygon(42.52% 10%,76% 10%,73.48% 62%,40% 62%); }
 .hero__headline-mask .hero__title { color: #fff; }
+.hero__headline-mask--tecton { clip-path: inset(100%); }
 .hero__projects { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
 .hero__project { position: absolute; display: block; overflow: hidden; isolation: isolate; background: #111; color: #fff; pointer-events: auto; clip-path: polygon(7% 0,100% 0,93% 100%,0 100%); text-decoration: none; }
 .hero__project-media { --hero-art-x: 0; --hero-art-y: 0; position: absolute; inset: -5%; translate: calc(var(--hero-art-x) * 1px) calc(var(--hero-art-y) * 1px); }
@@ -42,7 +43,7 @@
 .hero__project--lacuna { top: var(--lacuna-top); left: var(--lacuna-left); width: var(--lacuna-width); height: var(--lacuna-height); transform: skewY(-5deg); }
 .hero__project--lacuna .hero__project-media > img { object-position: 58% center; }
 .hero__project--aetherform { top: 32%; right: 5.8%; width: 19%; height: 31%; transform: skewY(-7deg); }
-.hero__project--tecton { top: max(58%,calc(17% + var(--hero-type-size) * 2.75)); left: 6%; width: 20%; height: 20%; transform: skewY(7deg); }
+.hero__project--tecton { top: calc(17% + var(--hero-type-size) * 2.7); left: 4%; width: 23%; height: 24%; transform: skewY(7deg); }
 .hero__content { position: absolute; z-index: 9; top: 70%; left: 61%; width: 33%; }
 .hero__description { max-width: 440px; margin: 0; font-size: clamp(16px,1.15vw,22px); line-height: 1.42; letter-spacing: -.025em; }
 .hero__description em { font-style: italic; }
@@ -57,7 +58,7 @@
 .hero-ribbons__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
 .hero-ribbons__svg[data-layout="mobile"] { display: none; }
 /* The sphere travels the orbit (HeroAnimations.ts). Without JS or with reduced motion, it rests where it always did. */
-.hero__copper-orbit { position: absolute; z-index: 8; inset: 0; pointer-events: none; }
+.hero__copper-orbit { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .hero__copper-orbit.is-orbiting { inset: auto; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
 .hero__copper-orbit.is-orbiting .hero__copper { top: 0; left: 0; }
 .hero__copper::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #2b170c; opacity: var(--shade, 0); }
@@ -93,7 +94,7 @@
   .hero__title-line--three { margin-left: 12%; }
   .hero__title-line--four { margin-left: 33%; }
   .hero__project--aetherform { top: 47%; right: 5%; width: 24%; height: 20%; }
-  .hero__project--tecton { top: 59%; left: 5%; width: 27%; height: 23%; }
+  .hero__project--tecton { top: 49%; left: 4%; width: 33%; height: 29%; }
   .hero__content { top: 71%; left: 43%; width: 51%; }
   .hero__description { font-size: 17px; }
   .hero__copper { top: 87%; left: 35%; }
@@ -113,7 +114,7 @@
   .hero__headline-mask { display: none; }
   .hero-ribbons__svg[data-layout="desktop"] { display: none; }
   .hero-ribbons__svg[data-layout="mobile"] { display: block; }
-  .hero__project--tecton { top: 58%; left: 4%; width: 42%; height: 16%; }
+  .hero__project--tecton { top: 57%; left: 3%; width: 46%; height: 17%; }
   .hero__project--aetherform { top: 60%; right: 3%; width: 38%; height: 14%; }
   .hero__project-info { font-size: 10px; gap: 5px; }
   .hero__project-info > svg { width: 15px; height: 15px; margin-top: 4px; }

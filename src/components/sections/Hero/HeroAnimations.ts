@@ -4,10 +4,10 @@ import { INTRO_DONE, INTRO_START } from "@/components/motion/Preloader/introStat
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Keep the white headline clipped to the actual transformed Lacuna frame. */
-function syncHeadlineMask(root: HTMLElement) {
-  const card = root.querySelector<HTMLElement>(".hero__project--lacuna");
-  const mask = root.querySelector<HTMLElement>(".hero__headline-mask");
+/** Keep a white copy of the headline clipped to a card's actual transformed frame. */
+function syncCardMask(root: HTMLElement, slot: string) {
+  const card = root.querySelector<HTMLElement>(`.hero__project--${slot}`);
+  const mask = root.querySelector<HTMLElement>(`.hero__headline-mask--${slot}`);
   if (!card || !mask) return { update: () => {}, cleanup: () => {} };
   const previousClip = mask.style.clipPath;
   const update = () => {
@@ -31,7 +31,8 @@ function syncHeadlineMask(root: HTMLElement) {
 }
 
 export function animateHero(root: HTMLElement) {
-  const maskSync = syncHeadlineMask(root);
+  const masks = ["lacuna", "tecton"].map((slot) => syncCardMask(root, slot));
+  const maskSync = { update: () => masks.forEach((mask) => mask.update()), cleanup: () => masks.forEach((mask) => mask.cleanup()) };
   const media = gsap.matchMedia();
   media.add({
     motion: "(prefers-reduced-motion: no-preference)",
@@ -149,8 +150,8 @@ export function animateHero(root: HTMLElement) {
         const near = (p.y - box.y) / box.height; // 0 = far side (top), 1 = near side (bottom)
         copperOrbit.style.transform = `translate3d(${(map.ox + p.x * map.sx).toFixed(1)}px, ${(map.oy + p.y * map.sy).toFixed(1)}px, 0) scale(${(.72 + .38 * near).toFixed(3)})`;
         copperOrbit.style.setProperty("--shade", ((1 - near) * .4).toFixed(3));
-        const isFront = near > .42;
-        if (isFront !== front) { front = isFront; copperOrbit.style.zIndex = isFront ? "8" : "2"; }
+        // Always behind the cards: the sphere slips under them instead of crossing their artwork.
+        if (front === null) { front = false; copperOrbit.style.zIndex = "2"; }
       };
       copperOrbit.classList.add("is-orbiting");
       measure();

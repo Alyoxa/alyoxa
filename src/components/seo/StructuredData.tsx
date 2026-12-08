@@ -2,9 +2,10 @@ import { absoluteUrl, seoPages, siteUrl, type PublicPath } from "@/lib/seo";
 import { studioContact } from "@/lib/studioContact";
 import { serviceDisciplines } from "@/lib/serviceDisciplines";
 import { workProjects } from "@/app/work/projects";
+import { brandName, caseStudyPath, known } from "@/app/work/known";
 import { insights, insightPath, insightWordCount } from "@/lib/insights";
 import { markets } from "@/lib/markets";
-const areaServed=markets.map(market=>({"@type":"Country",name:market.country}));
+const areaServed=markets.filter(market=>!market.city).map(market=>({"@type":"Country",name:market.country}));
 const knowsAbout=["Web design","Website development","Brand identity","Creative technology","Interactive websites","3D web experiences","UX design","Product design","Next.js development"];
 const organizationId=absoluteUrl("/#organization");
 const websiteId=absoluteUrl("/#website");
@@ -21,8 +22,8 @@ export function PageStructuredData({path}:{path:PublicPath}){
  if(path!=="/"){
   const breadcrumbId=`${url}#breadcrumb`;
   graph[0].breadcrumb={"@id":breadcrumbId};
-  const isArticle=path.startsWith("/insights/");
-  graph.push({"@type":"BreadcrumbList","@id":breadcrumbId,itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},...(isArticle?[{"@type":"ListItem",position:2,name:"Insights",item:absoluteUrl("/insights")}]:[]),{"@type":"ListItem",position:isArticle?3:2,name:page.name,item:url}]});
+  const parent=path.startsWith("/insights/")?{name:"Insights",path:"/insights"}:path.startsWith("/work/")?{name:"Work",path:"/work"}:null;
+  graph.push({"@type":"BreadcrumbList","@id":breadcrumbId,itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl},...(parent?[{"@type":"ListItem",position:2,name:parent.name,item:absoluteUrl(parent.path)}]:[]),{"@type":"ListItem",position:parent?3:2,name:page.name,item:url}]});
  }
  if(path==="/services"){
   const services=serviceDisciplines.map(service=>({"@type":"Service","@id":`${url}#${service.id}`,name:service.title,serviceType:service.title,url:`${url}#${service.id}`,description:service.description,provider:{"@id":organizationId},areaServed}));
@@ -30,18 +31,23 @@ export function PageStructuredData({path}:{path:PublicPath}){
   graph[0].mainEntity={"@id":`${url}#disciplines`};
  }
  if(path==="/work"){
-  const concepts=workProjects.map(project=>({"@type":"CreativeWork","@id":`${url}#concept-${project.id}`,url:`${url}#concept-${project.id}`,name:`${project.name} - Concept project`,genre:"Illustrative concept exploration",creativeWorkStatus:"Concept",image:absoluteUrl(project.image),creator:{"@id":organizationId},isPartOf:{"@id":pageId}}));
-  graph.push(...concepts,{"@type":"ItemList","@id":`${url}#portfolio`,name:"ALYOXA concept portfolio",itemListElement:concepts.map((concept,index)=>({"@type":"ListItem",position:index+1,item:{"@id":concept["@id"]}}))});
+  graph.push({"@type":"ItemList","@id":`${url}#portfolio`,name:"ALYOXA client portfolio",itemListElement:workProjects.map((project,index)=>({"@type":"ListItem",position:index+1,url:absoluteUrl(caseStudyPath(project.id)),name:`${brandName(project)} case study`}))});
   graph[0].mainEntity={"@id":`${url}#portfolio`};
  }
  if(path==="/insights"){
   graph.push({"@type":"Blog","@id":`${url}#journal`,name:"ALYOXA Insights",url,description:page.description,publisher:{"@id":organizationId},blogPost:insights.map(post=>({"@id":`${absoluteUrl(insightPath(post.slug))}#article`}))});
   graph[0].mainEntity={"@id":`${url}#journal`};
  }
+ const project=workProjects.find(item=>caseStudyPath(item.id)===path);
+ if(project){
+  const workId=`${url}#work`,year=known(project.year),client=brandName(project);
+  graph[0].mainEntity={"@id":workId};
+  graph.push({"@type":"CreativeWork","@id":workId,url,name:`${client}: ${project.type.toLowerCase()}`,description:project.description,genre:project.type,keywords:(project.services??project.categories).join(", "),image:absoluteUrl(project.image),creator:{"@id":organizationId},...(year?{dateCreated:year}:{}),about:{"@type":"Organization",name:client,...(project.liveUrl?{url:project.liveUrl}:{}),...(known(project.location)?{location:known(project.location)}:{})},...(project.liveUrl?{sameAs:project.liveUrl}:{})});
+ }
  const market=markets.find(item=>item.path===path);
  if(market){
   graph[0].inLanguage=market.lang;
-  graph.push({"@type":"Service","@id":`${url}#service`,name:market.name,serviceType:"Web design and branding",description:market.description,provider:{"@id":organizationId},areaServed:{"@type":"Country",name:market.country},availableLanguage:market.lang});
+  graph.push({"@type":"Service","@id":`${url}#service`,name:market.name,serviceType:"Web design and branding",description:market.description,provider:{"@id":organizationId},areaServed:market.city?{"@type":"City",name:market.city,containedInPlace:{"@type":"Country",name:market.country}}:{"@type":"Country",name:market.country},availableLanguage:market.lang});
  }
  const faqs=market?.faqs??insights.find(item=>insightPath(item.slug)===path)?.questions;
  if(faqs?.length)graph.push({"@type":"FAQPage","@id":`${url}#faq`,inLanguage:market?.lang??"en",mainEntity:faqs.map(faq=>({"@type":"Question",name:faq.question,acceptedAnswer:{"@type":"Answer",text:faq.answer}}))});

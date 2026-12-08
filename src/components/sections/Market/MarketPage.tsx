@@ -6,6 +6,8 @@ import AlyoxaMark from "@/components/ui/AlyoxaMark/AlyoxaMark";
 import { PageStructuredData } from "@/components/seo/StructuredData";
 import { markets, type Market } from "@/lib/markets";
 import { insights, insightPath } from "@/lib/insights";
+import { workProjects } from "@/app/work/projects";
+import { brandName, caseStudyPath } from "@/app/work/known";
 import "./MarketPage.css";
 
 /* One country's landing page: localised copy, FAQs, links to the guides and the other markets. */
@@ -42,6 +44,11 @@ export default function MarketPage({ market }: { market: Market }) {
         {market.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
       </section>
 
+      {!fr && <section className="market__wrap market__guides" aria-labelledby="market-work">
+        <h2 id="market-work">Selected client work</h2>
+        <ul>{workProjects.filter((project) => !market.related || market.related.includes(project.id)).slice(0, 4).map((project) => <li key={project.id}><Link href={caseStudyPath(project.id)}>{brandName(project)} case study: {project.type.toLowerCase()}</Link></li>)}</ul>
+      </section>}
+
       {!fr && <section className="market__wrap market__guides" aria-labelledby="market-guides">
         <h2 id="market-guides">Guides before you hire a studio</h2>
         <ul>{insights.slice(0, 4).map((post) => <li key={post.slug}><Link href={insightPath(post.slug)}>{post.title}</Link></li>)}</ul>
@@ -51,7 +58,7 @@ export default function MarketPage({ market }: { market: Market }) {
         <h2>{market.labels.contact}</h2>
         <BrandButton href="/contact" label={market.cta} />
         <nav className="market__others" aria-label={fr ? "Autres marchés" : "Other markets"}>
-          {markets.filter((other) => other.slug !== market.slug).map((other) => <Link key={other.slug} href={other.path} hrefLang={other.lang}>{other.country}</Link>)}
+          {markets.filter((other) => other.slug !== market.slug).map((other) => <Link key={other.slug} href={other.path} hrefLang={other.lang}>{other.city ?? other.country}</Link>)}
         </nav>
       </section>
     </main>

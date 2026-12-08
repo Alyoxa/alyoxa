@@ -15,9 +15,9 @@ import "./Hero.css";
 gsap.registerPlugin(useGSAP);
 
 const projects = [
-    { id: "lacuna", name: "LACUNA®", type: "BRAND + WEB", image: "/images/hero/lacuna.webp" },
-    { id: "aetherform", name: "AETHERFORM®", type: "PRODUCT + WEB", image: "/images/hero/aetherform.webp" },
-    { id: "tecton", name: "TECTON®", type: "DIGITAL EXPERIENCE", image: "/images/hero/tecton.webp" },
+    { id: "headed-there-anyway", slot: "lacuna", name: "HEADED THERE ANYWAY", type: "PLATFORM + WEB APP", image: "/work/headed-there-anyway/cover.webp", alt: "Crimson light trails following a cargo vehicle through a dramatic night landscape" },
+    { id: "kismet", slot: "aetherform", name: "KISMET", type: "WEB + E-COMMERCE", image: "/work/kismet/cover.webp", alt: "Ivory playing cards floating through warm golden clouds" },
+    { id: "photolah", slot: "tecton", name: "PHOTOLAH", type: "PORTFOLIO + WEB", image: "/work/photolah/cover.webp", alt: "Cinematic camera lens with amber lighting and blue optical reflections" },
 ] as const;
 
 function Headline({ overlay = false }: { overlay?: boolean }) {
@@ -77,21 +77,21 @@ export default function Hero() {
 
                     <div className="hero__projects">
                         {projects.map((project) => (
-                            <Link href="#work" key={project.id} className={`hero__project hero__project--${project.id}`} aria-label={`${project.name} ${project.type}: explore our selected work`}>
-                                <div className="hero__project-media"><Image src={project.image} alt={`${project.name} creative direction`} fill sizes={project.id === "lacuna" ? "(max-width: 700px) 85vw, 40vw" : "(max-width: 700px) 45vw, 22vw"} preload={project.id === "lacuna"} /></div>
+                            <div key={project.id} className={`hero__project hero__project--${project.slot}`}>
+                                <div className="hero__project-media"><Image src={project.image} alt={project.alt} fill sizes={project.slot === "lacuna" ? "(max-width: 700px) 85vw, 40vw" : project.slot === "tecton" ? "(max-width: 700px) 50vw, (max-width: 1100px) 36vw, 31vw" : "(max-width: 700px) 45vw, 22vw"} preload={project.slot === "lacuna"} /></div>
                                 <div className="hero__project-shade" />
                                 <div className="hero__project-info">
                                     <span className="hero__project-name">{project.name}</span>
                                     <span className="hero__project-type">{project.type}</span>
                                     <LuArrowUpRight size={18} aria-hidden="true" />
                                 </div>
-                            </Link>
+                            </div>
                         ))}
                     </div>
 
                     <Headline />
-                    {/* The white copy is clipped to the same geometric outline as the LACUNA artwork. */}
-                    <div className="hero__headline-mask" aria-hidden="true"><Headline overlay /></div>
+                    {/* The white copy is clipped to the same geometric outline as the main artwork. */}
+                    <div className="hero__headline-mask hero__headline-mask--lacuna" aria-hidden="true"><Headline overlay /></div><div className="hero__headline-mask hero__headline-mask--tecton" aria-hidden="true"><Headline overlay /></div>
 
                     {/* The wrapper carries the orbit position; GSAP's intro owns the sphere's own transform. */}
                     <span className="hero__copper-orbit" aria-hidden="true"><span className="hero__copper" /></span>

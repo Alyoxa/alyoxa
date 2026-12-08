@@ -33,3 +33,5 @@
   .market__grid { grid-template-columns: 1fr; }
   .market__card { min-height: 0; }
 }
+.market__grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .market__grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; } }
