@@ -49,7 +49,7 @@
 @media(prefers-reduced-motion:reduce) { .testimonial { position:relative; top:auto; margin-bottom:28px; } }
 
 .testimonial__project { margin-bottom:18px; }
-.testimonial__project > span { display:block; font:600 11px/1.5 var(--font-satoshi),Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.6; margin-bottom:8px; }
+.testimonial__project > span { display:block; font:600 11px/1.5 var(--font-satoshi),Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; opacity:.72; margin-bottom:8px; }
 .testimonial__project h3 { font-size:22px; font-weight:500; line-height:1.1; letter-spacing:-.035em; margin:0; }
 @media(prefers-reduced-motion:reduce) { .testimonials__stack::after { display:none; } }
 /* Accessible contrast on the dark card: lighter bronze for labels and initials. */

@@ -28,7 +28,7 @@ export function animateServices(root: HTMLElement) {
       .from(q(".services__description"), { opacity: 0, x: 32, duration: 1 }, .45);
     reveals.push(intro);
 
-    const orbit = root.querySelector<SVGPathElement>(".services__orbit path");
+    const orbit = root.querySelector<SVGPathElement>(".services__orbit-line");
     const stage = gsap.timeline({
       scrollTrigger: { trigger: q(".services__stage")[0], start: "top 88%", toggleActions: "play none none none" },
     });
@@ -38,12 +38,16 @@ export function animateServices(root: HTMLElement) {
         strokeDashoffset: 0, duration: 2.3, ease: "power2.inOut",
       }, 0);
     }
+    stage.fromTo(q(".services__orbit-fx, .services__orbit-ghost, .services__aura"), { opacity: 0 }, { opacity: 1, duration: 1.6, stagger: .15, ease: "power2.out" }, 1.4);
+    // Comets only spin while the stage is on screen.
+    ScrollTrigger.create({ trigger: q(".services__stage")[0], start: "top bottom", end: "bottom top", toggleClass: { targets: q(".services__orbit")[0], className: "is-live" } });
     stage.from(q(".services__cross"), { opacity: 0, rotation: -90, scale: .25, duration: 1, stagger: .2, ease: "power3.out" }, .5);
     reveals.push(stage);
 
     const cards = q(".services__card:not(.card-dialog__ghost)") as HTMLElement[];
     const removeListeners: (() => void)[] = [];
     cards.forEach((card, index) => {
+      ScrollTrigger.create({ trigger: card, start: "top bottom", end: "bottom top", toggleClass: "is-art-live" });
       // Each card has its own trigger so the second row waits on mobile.
       const delay = context.conditions?.desktop ? [ .2, 0, .32, .46 ][index] : 0;
       const reveal = gsap.timeline({
@@ -55,6 +59,10 @@ export function animateServices(root: HTMLElement) {
       }, delay)
         .from(card.querySelectorAll(".services__number, h3, .services__card-bottom"), { opacity: 0, y: 20, duration: .65, stagger: .1 }, delay + .3)
         .fromTo(card.querySelector(".services__card-sheen"), { "--service-shine": "-150%" }, { "--service-shine": "150%", duration: 1.15, ease: "power2.inOut" }, delay + .35);
+      const studioPieces = card.querySelectorAll(".service-demo__identity > *, .service-demo__web > *, .service-demo__product > *, .service-demo__particles");
+      if (studioPieces.length) reveal.from(studioPieces, {
+        opacity: 0, y: 24, scale: .9, duration: 1.2, stagger: .12, ease: "power3.out",
+      }, delay + .3);
       const planes = card.querySelectorAll(".services-art__planes i");
       if (planes.length) reveal.from(planes, { y: 45, opacity: 0, duration: 1, stagger: .12 }, delay + .15);
       const planet = card.querySelector(".services-art__planet");

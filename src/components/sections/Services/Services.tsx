@@ -12,6 +12,7 @@ import BrandButton from "@/components/ui/BrandButton/BrandButton";
 import { useCardDialog } from "@/components/motion/useCardDialog";
 import AlyoxaMark from "@/components/ui/AlyoxaMark/AlyoxaMark";
 import { deferMotion } from "@/components/motion/deferredMotion";
+import ServiceCardArtwork from "./ServiceCardArtwork";
 
 gsap.registerPlugin(useGSAP);
 
@@ -133,11 +134,27 @@ export default function Services() {
       </div>
 
       <div className="services__stage">
-        <svg className="services__orbit" viewBox="0 0 1500 520" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" stroke="currentColor" /></svg>
+        <span className="services__aura" aria-hidden="true" />
+        <svg className="services__orbit" viewBox="0 0 1500 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="services-orbit-line" x1="0" y1="0" x2="1500" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#b9b2aa" stopOpacity=".35" /><stop offset=".3" stopColor="#c99a72" /><stop offset=".55" stopColor="#7a4a2a" /><stop offset=".8" stopColor="#d9b08a" /><stop offset="1" stopColor="#b9b2aa" stopOpacity=".35" /></linearGradient>
+          </defs>
+          <g className="services__orbit-ghost"><path d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" /></g>
+          <path className="services__orbit-line" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" stroke="url(#services-orbit-line)" vectorEffect="non-scaling-stroke" />
+          <g className="services__orbit-fx">
+            <path className="services__comet services__comet--tail" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet services__comet--halo" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet services__comet--glow" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet services__comet--head" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet services__comet--head services__comet--core" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            <path className="services__comet services__comet--small" d="M 25 305 C -45 185 270 125 620 130 C 1000 140 1240 -40 1430 75 C 1610 230 1310 445 890 470 C 460 510 105 425 25 305 Z" pathLength="1000" vectorEffect="non-scaling-stroke" />
+          </g>
+        </svg>
         <Plus className="services__cross services__cross--one" strokeWidth={1} aria-hidden="true" /><Plus className="services__cross services__cross--two" strokeWidth={1} aria-hidden="true" />
         <div className="services__cards">
           {services.map((service) => <button type="button" key={service.id} className={`services__card services__card--${service.id}`} onClick={(event) => { setSourceCard(event.currentTarget); setSelectedService(service); }} aria-haspopup="dialog" aria-label={`Explore ${service.title}`}>
-            <ServiceArtwork kind={service.id} />
+            <ServiceCardArtwork kind={service.id} />
             <span className="services__card-sheen" aria-hidden="true" /><AlyoxaMark className="brand-seal brand-seal--top" />
             <div className="services__card-content"><span className="services__number">{service.number}</span><h3>{service.lines[0]}<br />{service.lines[1]}<sup>®</sup></h3><span className="services__card-bottom"><ArrowUpRight size={26} strokeWidth={1.3} aria-hidden="true" /><span>Explore service</span></span></div>
           </button>)}

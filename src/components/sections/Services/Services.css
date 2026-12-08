@@ -13,7 +13,7 @@
 .services__label { display: block; font: 11px/1.5 monospace; letter-spacing: .12em; }
 .services__description .services__label { color: #777; }
 .services__stage { position: relative; height: clamp(350px,29vw,550px); margin-top: -85px; }
-.services__orbit { position: absolute; inset: -8% -3% auto; width: 106%; height: 118%; color: #aaa; pointer-events: none; }
+.services__orbit { position: absolute; inset: -8% -3% auto; width: 106%; height: 118%; color: #aaa; pointer-events: none; overflow: visible; }
 .services__cross { position: absolute; width: 24px; height: 24px; }
 .services__cross--one { top: 6%; right: 8%; }
 .services__cross--two { bottom: 9%; left: -1%; }
@@ -209,3 +209,30 @@
   }
   .services__card-sheen { display: none; }
 }
+
+/* Orbit system: gradient line, drifting ghost ring, travelling comets, bronze aura. */
+.services__aura { position: absolute; inset: 8% 14% 4%; border-radius: 50%; background: radial-gradient(closest-side, #d9b08a3d, #d9b08a14 55%, transparent); pointer-events: none; opacity: 0; }
+.services__orbit-line { stroke-width: 1.4; }
+.services__orbit-ghost { opacity: 0; transform-box: fill-box; transform-origin: center; transform: rotate(-2.5deg) scale(.94, .86); }
+.services__orbit-ghost path { stroke: #9a8f84; stroke-opacity: .45; stroke-width: 1; stroke-dasharray: 1 7; }
+.services__orbit-fx { opacity: 0; }
+/* A comet = tail + glow + body + glowing head; every layer shares one leading edge (--lag aligns it). */
+.services__comet { --lag: 0; stroke: #8a5430; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 60 940; stroke-dashoffset: 1000; }
+.services__comet--tail { --lag: 160; stroke: #d9b08a; stroke-opacity: .55; stroke-width: 1.6; stroke-dasharray: 220 780; }
+.services__comet--glow { --lag: 40; stroke: #d39a68; stroke-opacity: .22; stroke-width: 14; stroke-dasharray: 100 900; }
+.services__comet--head { --lag: -60; stroke: #e2a46f; stroke-opacity: .35; stroke-width: 22; stroke-dasharray: .1 999.9; }
+.services__comet--core { stroke: #3d2212; stroke-opacity: 1; stroke-width: 7; }
+.services__comet--halo { --lag: 30; stroke: #e7b98e; stroke-opacity: .16; stroke-width: 30; stroke-dasharray: 70 930; }
+.services__comet--small { --lag: 0; stroke: #a8754f; stroke-width: 1.6; stroke-dasharray: 18 982; }
+@media (prefers-reduced-motion: no-preference) {
+  .services__comet { animation: services-comet 12s linear infinite paused; }
+  .services__comet--small { animation-duration: 19s; animation-direction: reverse; }
+  .services__orbit-ghost path { animation: services-ghost 40s linear infinite paused; }
+  .services__aura { animation: services-aura 7s ease-in-out infinite alternate paused; }
+  .services__orbit.is-live .services__comet, .services__orbit.is-live .services__orbit-ghost path { animation-play-state: running; }
+  .services__stage:has(.services__orbit.is-live) .services__aura { animation-play-state: running; }
+}
+@keyframes services-comet { from { stroke-dashoffset: calc(1000px + var(--lag) * 1px); } to { stroke-dashoffset: calc(var(--lag) * 1px); } }
+@keyframes services-ghost { to { stroke-dashoffset: -1000; } }
+@keyframes services-aura { from { transform: scale(.96); } to { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .services__orbit-fx { display: none; } .services__orbit-ghost, .services__aura { opacity: 1; } }

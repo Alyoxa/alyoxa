@@ -27,6 +27,12 @@ export default function Footer({ contactIndex = "06", showCta = true }: { contac
       <h2 id="footer-heading"><span>Your next big idea</span><em>starts here.</em></h2>
       <BrandButton className="studio-footer__talk" shape="orb" href="/contact" label="LET’S TALK" />
     </section>}
+    <div className="studio-footer__trust">
+      <a href="https://www.trustpilot.com/review/alyoxa.com" target="_blank" rel="noopener noreferrer">
+        <span>Reviewed on <Image className="studio-footer__trust-logo" src="/images/brands/trustpilot.svg" alt="Trustpilot" width={102} height={25} /><span className="studio-footer__trust-arrow" aria-hidden="true">↗</span></span>
+        <small>Good work. Real words.</small>
+      </a>
+    </div>
     <Link href="/" className="studio-footer__wordmark" aria-label="Alyoxa home"><Image src="/images/logo.svg" alt="ALYOXA" width={2014} height={370} sizes="100vw" /></Link>
     <div className="studio-footer__bottom">
       <div className="studio-footer__main-row">
