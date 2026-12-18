@@ -29,7 +29,9 @@ function flush() {
     }
     task.done = true;
     task.run();
-    requestAnimationFrame(step);
+    // Each setup is a long task on phones: wait for an idle gap so scrolling and taps stay responsive in between.
+    if (typeof requestIdleCallback === "function") requestIdleCallback(step, { timeout: 250 });
+    else setTimeout(step, 16);
   };
   step();
 }

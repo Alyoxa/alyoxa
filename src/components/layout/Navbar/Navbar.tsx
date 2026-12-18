@@ -63,7 +63,15 @@ export default function Navbar({ page = "home" }: { page?: "home" | "about" | "s
       return { x, y, r };
     };
     const q = gsap.utils.selector(panel);
-    timelineRef.current = gsap.timeline({ paused: true })
+    // The header only turns light once the dark curtain actually covers it, otherwise the logo flashes white on white.
+    const header = headerRef.current;
+    const veil = () => {
+      const match = /circle\(([\d.]+)px at ([\d.]+)px ([\d.]+)px/.exec(panel.style.clipPath);
+      const logo = header?.querySelector(".island-nav__logo")?.getBoundingClientRect();
+      const covered = !!match && !!logo && Math.hypot(+match[2] - logo.left, +match[3] - logo.bottom) < +match[1];
+      header?.toggleAttribute("data-veiled", covered); // not a class: React rewrites className on every open/close
+    };
+    timelineRef.current = gsap.timeline({ paused: true, onUpdate: veil })
       .set(panel, { autoAlpha: 1 }, 0)
       .fromTo(panel, { clipPath: () => { const o = origin(); return `circle(0px at ${o.x}px ${o.y}px)`; } }, {
         clipPath: () => { const o = origin(); return `circle(${o.r}px at ${o.x}px ${o.y}px)`; },

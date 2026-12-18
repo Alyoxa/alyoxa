@@ -4,6 +4,37 @@ import { INTRO_DONE, INTRO_START } from "@/components/motion/Preloader/introStat
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Evenly spaced points along an absolute "M … C … Z" path, computed in plain JS.
+ * SVG getPointAtLength costs ~10ms a call on mid-range phones, so it never runs per frame.
+ */
+function sampleOrbit(d: string, steps: number) {
+  const n = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  const dense: number[] = [];
+  let x = n[0], y = n[1];
+  for (let i = 2; i + 5 < n.length; i += 6) {
+    const [x1, y1, x2, y2, x3, y3] = n.slice(i, i + 6);
+    for (let k = i === 2 ? 0 : 1; k <= 64; k++) {
+      const t = k / 64, u = 1 - t;
+      dense.push(u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3);
+    }
+    x = x3; y = y3;
+  }
+  const count = dense.length / 2, acc = new Float64Array(count);
+  for (let i = 1; i < count; i++) acc[i] = acc[i - 1] + Math.hypot(dense[i * 2] - dense[i * 2 - 2], dense[i * 2 + 1] - dense[i * 2 - 1]);
+  const length = acc[count - 1], lut = new Float32Array((steps + 1) * 2);
+  let minY = Infinity, maxY = -Infinity;
+  for (let s = 0, j = 1; s <= steps; s++) {
+    const target = (length * s) / steps;
+    while (j < count - 1 && acc[j] < target) j++;
+    const f = (target - acc[j - 1]) / (acc[j] - acc[j - 1] || 1);
+    lut[s * 2] = dense[j * 2 - 2] + (dense[j * 2] - dense[j * 2 - 2]) * f;
+    lut[s * 2 + 1] = dense[j * 2 - 1] + (dense[j * 2 + 1] - dense[j * 2 - 1]) * f;
+    minY = Math.min(minY, lut[s * 2 + 1]); maxY = Math.max(maxY, lut[s * 2 + 1]);
+  }
+  return { lut, length, box: { y: minY, height: maxY - minY || 1 } };
+}
+
 /** Keep a white copy of the headline clipped to a card's actual transformed frame. */
 function syncCardMask(root: HTMLElement, slot: string) {
   const card = root.querySelector<HTMLElement>(`.hero__project--${slot}`);
@@ -99,7 +130,7 @@ export function animateHero(root: HTMLElement) {
     const trace = root.querySelector<SVGPathElement>(".hero__orbit-trace");
     const orbit = gsap.timeline({ repeat: -1, repeatDelay: 1.8, paused: true });
     if (trace) {
-      const length = trace.getTotalLength();
+      const { length } = sampleOrbit(trace.getAttribute("d") ?? "", 1);
       orbit.fromTo(trace, { strokeDasharray: `${length * .18} ${length}`, strokeDashoffset: length, opacity: 0 }, { strokeDashoffset: 0, opacity: .9, duration: 5.5, ease: "power1.inOut" })
         .to(trace, { opacity: 0, duration: .8 });
     }
@@ -123,14 +154,11 @@ export function animateHero(root: HTMLElement) {
     const copper = copperOrbit?.querySelector<HTMLElement>(".hero__copper");
     const composition = root.querySelector<HTMLElement>(".hero__composition");
     if (orbitPath && orbitSvg && copperOrbit && copper && composition) {
-      const length = orbitPath.getTotalLength();
-      const box = orbitPath.getBBox();
+      const STEPS = 720;
+      const { lut, box } = sampleOrbit(orbitPath.getAttribute("d") ?? "", STEPS);
       // Start at the orbit's lowest point, close to where the sphere used to rest.
       let progress = 0, lowest = -Infinity;
-      for (let i = 0; i < 48; i++) {
-        const p = orbitPath.getPointAtLength((length * i) / 48);
-        if (p.y > lowest) { lowest = p.y; progress = i / 48; }
-      }
+      for (let i = 0; i < STEPS; i += 15) if (lut[i * 2 + 1] > lowest) { lowest = lut[i * 2 + 1]; progress = i / STEPS; }
       const sphereMotion = { speed: 0 };
       intro.to(sphereMotion, { speed: 1, duration: 3, ease: "power1.in" }, 1.8);
       // The orbit SVG and the composition move together, so their mapping only changes on resize.
@@ -145,11 +173,14 @@ export function animateHero(root: HTMLElement) {
         copper.style.margin = `${-map.half}px 0 0 ${-map.half}px`; // centre the sphere on the wrapper's origin
       };
       let front: boolean | null = null;
+      let lastShade = "";
       const place = () => {
-        const p = orbitPath.getPointAtLength(length * progress);
-        const near = (p.y - box.y) / box.height; // 0 = far side (top), 1 = near side (bottom)
-        copperOrbit.style.transform = `translate3d(${(map.ox + p.x * map.sx).toFixed(1)}px, ${(map.oy + p.y * map.sy).toFixed(1)}px, 0) scale(${(.72 + .38 * near).toFixed(3)})`;
-        copperOrbit.style.setProperty("--shade", ((1 - near) * .4).toFixed(3));
+        const f = progress * STEPS, i = Math.floor(f), t = f - i;
+        const x = lut[i * 2] + (lut[i * 2 + 2] - lut[i * 2]) * t, y = lut[i * 2 + 1] + (lut[i * 2 + 3] - lut[i * 2 + 1]) * t;
+        const near = (y - box.y) / box.height; // 0 = far side (top), 1 = near side (bottom)
+        copperOrbit.style.transform = `translate3d(${(map.ox + x * map.sx).toFixed(1)}px, ${(map.oy + y * map.sy).toFixed(1)}px, 0) scale(${(.72 + .38 * near).toFixed(3)})`;
+        const shade = ((1 - near) * .4).toFixed(2);
+        if (shade !== lastShade) { lastShade = shade; copperOrbit.style.setProperty("--shade", shade); }
         // Always behind the cards: the sphere slips under them instead of crossing their artwork.
         if (front === null) { front = false; copperOrbit.style.zIndex = "2"; }
       };

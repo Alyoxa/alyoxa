@@ -38,7 +38,7 @@ html { scroll-padding-top: 88px; }
 .island-nav__progress { position: absolute; inset: -1px; width: 44px; height: 44px; rotate: -90deg; opacity: 0; pointer-events: none; transition: opacity .35s; }
 .island-nav__progress circle { fill: none; stroke: #d1ab85; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 125.664; stroke-dashoffset: calc(125.664px * (1 - var(--nav-progress))); }
 .island-nav.is-compact { top: max(16px,env(safe-area-inset-top)); width: min(640px,calc(100% - 32px)); color: #fff; }
-.is-compact .island-nav__shell { min-height: 64px; padding: 9px 10px 9px 24px; gap: 18px; border-radius: 100px; border-color: #ffffff2e; background: rgb(20 20 20 / 93%); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 12px 40px #0002,inset 0 1px 0 #ffffff12; }
+.is-compact .island-nav__shell { min-height: 64px; padding: 9px 10px 9px 24px; gap: 18px; border-radius: 100px; border-color: #ffffff2e; background: rgb(20 20 20 / 97%); box-shadow: 0 12px 40px #0002,inset 0 1px 0 #ffffff12; }
 .is-compact .island-nav__logo { width: 112px; margin-right: 0; }
 .is-compact .island-nav__logo img { filter: brightness(0) invert(1); }
 .is-compact .island-nav__links { max-width: 0; margin: 0; gap: 0; opacity: 0; visibility: hidden; pointer-events: none; }
@@ -92,10 +92,10 @@ html { scroll-padding-top: 88px; }
    links rise from masks, the bronze sphere glides to the active row, and a slanted preview
    card wipes between section images.
    ------------------------------------------------------------------------------------------ */
-.island-nav.is-open:not(.is-compact) .island-nav__shell { background: transparent; }
-.island-nav.is-open:not(.is-compact) { color: #f4efe9; }
-.island-nav.is-open:not(.is-compact) .island-nav__logo img { filter: brightness(0) invert(1); }
-.island-nav.is-open:not(.is-compact) .island-nav__toggle { border-color: #ffffff40; }
+.island-nav[data-veiled]:not(.is-compact) .island-nav__shell { background: transparent; }
+.island-nav[data-veiled]:not(.is-compact) { color: #f4efe9; }
+.island-nav[data-veiled]:not(.is-compact) .island-nav__logo img { filter: brightness(0) invert(1); }
+.island-nav[data-veiled]:not(.is-compact) .island-nav__toggle { border-color: #ffffff40; }
 .island-nav.is-open .island-nav__cta { opacity: 0; pointer-events: none; }
 
 .studio-menu {

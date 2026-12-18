@@ -103,7 +103,7 @@ export default function HeroRibbons() {
       start();
       if (reduce) return () => { window.removeEventListener(INTRO_START, start); window.removeEventListener(INTRO_DONE, start); };
 
-      // Redraw only while the hero is on screen and the tab is visible. Touch devices redraw at 30fps.
+      // Redraw only while the hero is on screen and the tab is visible. Touch devices redraw at 20fps: the ribbons drift slowly.
       let inView = true;
       const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
       io.observe(hero);
@@ -115,7 +115,7 @@ export default function HeroRibbons() {
         pointer.y += (target.y - pointer.y) * .04;
         pointer.strength += (target.strength - pointer.strength) * .03;
         frame++;
-        if (fine || frame % 2 === 0) draw();
+        if (fine || frame % 3 === 0) draw();
       };
       gsap.ticker.add(tick);
 
