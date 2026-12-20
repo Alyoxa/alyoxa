@@ -12,9 +12,9 @@
 .studio-footer__trust > a > span { display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; line-height:1.5; }
 .studio-footer__trust-logo { display:block; width:102px; height:auto; }
 .studio-footer__trust-arrow { display:inline-block; margin-left:6px; color:#9a704e; }
-.studio-footer__trust small { color:#777; font-size:11px; line-height:1.5; }
+.studio-footer__trust small { color:#666; font-size:11px; line-height:1.5; }
 @media(prefers-reduced-motion:no-preference) { .studio-footer__trust-arrow { transition:transform .6s cubic-bezier(.2,.7,.2,1); } .studio-footer__trust small { transition:color .6s; } }
-@media(hover:hover) { .studio-footer__trust a:hover .studio-footer__trust-arrow { transform:translate(3px,-3px); } .studio-footer__trust a:hover small { color:#9a704e; } }
+@media(hover:hover) { .studio-footer__trust a:hover .studio-footer__trust-arrow { transform:translate(3px,-3px); } .studio-footer__trust a:hover small { color:#8a5a38; } }
 .studio-footer__bottom { border-top: 1px solid #aaa; margin-top: 24px; padding: 0 clamp(20px,4.1vw,80px); }
 .studio-footer__main-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; min-height: 100px; }
 .studio-footer__socials { justify-self: end; }

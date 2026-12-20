@@ -19,7 +19,7 @@ html { scroll-padding-top: 88px; }
 .island-nav__shell { position: relative; display: flex; align-items: center; gap: 24px; min-height: 88px; padding: 0; border: 1px solid transparent; border-radius: 0; background: #fff; pointer-events: auto; transition: min-height .65s cubic-bezier(.22,1,.36,1),padding .65s cubic-bezier(.22,1,.36,1),background-color .45s,border-radius .65s,border-color .45s,box-shadow .5s; }
 .island-nav__logo { display: block; flex-shrink: 0; width: 165px; margin-right: auto; transition: width .65s cubic-bezier(.22,1,.36,1); }
 .island-nav__logo img { display: block; width: 100%; height: auto; transition: filter .4s; }
-.island-nav__links { display: flex; align-items: center; gap: clamp(24px,3.5vw,64px); max-width: 500px; margin-inline: auto; overflow: hidden; opacity: 1; white-space: nowrap; transition: max-width .65s cubic-bezier(.22,1,.36,1),opacity .2s,gap .65s,margin .65s; }
+.island-nav__links { display: flex; align-items: center; gap: clamp(24px,3.5vw,64px); max-width: 600px; margin-inline: auto; overflow: hidden; opacity: 1; white-space: nowrap; transition: max-width .65s cubic-bezier(.22,1,.36,1),opacity .2s,gap .65s,margin .65s; }
 .island-nav__links a { position: relative; padding: 14px 0; color: inherit; font-size: 14px; font-weight: 500; text-decoration: none; }
 .island-nav__links a::after { content: ''; position: absolute; inset: auto 0 7px; height: 1px; background: #9c7757; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 .island-nav__links a[aria-current="location"]::after { transform: scaleX(1); }

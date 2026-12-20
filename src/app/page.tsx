@@ -8,6 +8,7 @@ import Services from "@/components/sections/Services/Services";
 import Approach from "@/components/sections/Approach/Approach";
 import About from "@/components/sections/About/About";
 import Testimonials from "@/components/sections/Testimonials/Testimonials";
+import Pricing from "@/components/sections/Pricing/Pricing";
 import Footer from "@/components/layout/Footer/Footer";
 import ScrollJourney from "@/components/motion/ScrollJourney";
 import Preloader from "@/components/motion/Preloader/Preloader";
@@ -30,8 +31,9 @@ export default function Home() {
         <Approach />
         <About />
         <Testimonials />
+        <Pricing />
       </main>
-      <Footer contactIndex="07" />
+      <Footer contactIndex="08" />
       </div>
       <ScrollJourney />
     </>

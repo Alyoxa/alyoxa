@@ -5,6 +5,7 @@ import { workProjects } from "@/app/work/projects";
 import { brandName, caseStudyPath, known } from "@/app/work/known";
 import { insights, insightPath, insightWordCount } from "@/lib/insights";
 import { markets } from "@/lib/markets";
+import { launchBundle, pricingFaqs, pricingTabs } from "@/lib/pricing";
 const areaServed=markets.filter(market=>!market.city).map(market=>({"@type":"Country",name:market.country}));
 const knowsAbout=["Web design","Website development","Brand identity","Creative technology","Interactive websites","3D web experiences","UX design","Product design","Next.js development"];
 const organizationId=absoluteUrl("/#organization");
@@ -29,6 +30,12 @@ export function PageStructuredData({path}:{path:PublicPath}){
   const services=serviceDisciplines.map(service=>({"@type":"Service","@id":`${url}#${service.id}`,name:service.title,serviceType:service.title,url:`${url}#${service.id}`,description:service.description,provider:{"@id":organizationId},areaServed}));
   graph.push(...services,{"@type":"ItemList","@id":`${url}#disciplines`,name:"ALYOXA services",itemListElement:services.map((service,index)=>({"@type":"ListItem",position:index+1,item:{"@id":service["@id"]}}))});
   graph[0].mainEntity={"@id":`${url}#disciplines`};
+ }
+ if(path==="/pricing"){
+  const offers:Record<string,unknown>[]=pricingTabs.flatMap(tab=>tab.plans.map(plan=>({"@type":"Offer",name:`${tab.label}: ${plan.name}`,description:plan.pitch,url:`${url}#pricing-panel-${tab.id}`,priceCurrency:"USD",...(plan.from?{priceSpecification:{"@type":"PriceSpecification",minPrice:plan.price,priceCurrency:"USD"}}:plan.billing==="month"?{price:plan.price,priceSpecification:{"@type":"UnitPriceSpecification",price:plan.price,priceCurrency:"USD",unitText:"MONTH"}}:{price:plan.price}),itemOffered:{"@type":"Service",name:`${plan.name} (${tab.label})`,serviceType:tab.label,provider:{"@id":organizationId}}})));
+  offers.push({"@type":"Offer",name:launchBundle.name,description:launchBundle.pitch,url,priceCurrency:"USD",price:launchBundle.price,itemOffered:{"@type":"Service",name:launchBundle.name,serviceType:launchBundle.includes.join(", "),provider:{"@id":organizationId}}});
+  graph.push({"@type":"OfferCatalog","@id":`${url}#catalog`,name:"ALYOXA pricing",numberOfItems:offers.length,itemListElement:offers},{"@type":"FAQPage","@id":`${url}#faq`,inLanguage:"en",mainEntity:pricingFaqs.map(faq=>({"@type":"Question",name:faq.question,acceptedAnswer:{"@type":"Answer",text:faq.answer}}))});
+  graph[0].mainEntity={"@id":`${url}#catalog`};
  }
  if(path==="/work"){
   graph.push({"@type":"ItemList","@id":`${url}#portfolio`,name:"ALYOXA client portfolio",itemListElement:workProjects.map((project,index)=>({"@type":"ListItem",position:index+1,url:absoluteUrl(caseStudyPath(project.id)),name:`${brandName(project)} case study`}))});

@@ -39,6 +39,7 @@ for(const [path,page] of Object.entries(pages)){
  assert(!nodes.some(node=>["Review","AggregateRating","LocalBusiness"].includes(node["@type"])),"No unverified reviews or offices");
  if(path!=="/"){const breadcrumb=nodes.find(node=>node["@type"]==="BreadcrumbList");assert.equal(breadcrumb.itemListElement.at(-1).item,canonical);}
  if(path==="/services")assert.equal(nodes.filter(node=>node["@type"]==="Service").length,4);
+ if(path==="/pricing"){const catalog=nodes.find(node=>node["@type"]==="OfferCatalog");assert.ok(catalog,"/pricing needs an OfferCatalog");assert.equal(catalog.itemListElement.length,13);assert.ok(catalog.itemListElement.every(offer=>offer.priceCurrency==="USD"&&(offer.price||offer.priceSpecification)),"every offer needs a USD price");}
  if(path==="/work"){const list=nodes.find(node=>node["@type"]==="ItemList");const cases=Object.keys(pages).filter(p=>p.startsWith("/work/"));assert.equal(list.itemListElement.length,cases.length);for(const item of list.itemListElement){assert(cases.includes(new URL(item.url).pathname));assert(html.includes(`href="${new URL(item.url).pathname}"`),`Work page links ${item.url}`);}}
  if(path.startsWith("/work/")){const work=nodes.find(node=>node["@type"]==="CreativeWork");assert(work,"Case study has CreativeWork");assert.equal(work.url,canonical);assert(!JSON.stringify(work).includes("TODO"),"No TODO in case study schema");assert(!html.includes(">TODO<"),"No TODO visible");}
  if(path==="/insights"){

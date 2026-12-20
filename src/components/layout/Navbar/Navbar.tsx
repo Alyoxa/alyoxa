@@ -18,6 +18,7 @@ const navLinks = [
   { label: "Services", id: "services", number: "03", detail: "What we do" },
   { label: "Approach", id: "approach", number: "04", detail: "How we think" },
   { label: "About", id: "about", number: "05", detail: "The studio" },
+  { label: "Pricing", id: "pricing", number: "06", detail: "Clear prices" },
 ];
 /* What the menu's preview card shows for each link. About uses the brand mark rather than repeating a photo. */
 const previews: { src: string; tone?: "warm" | "mark" }[] = [
@@ -25,13 +26,15 @@ const previews: { src: string; tone?: "warm" | "mark" }[] = [
   { src: "/images/hero/aetherform.webp", tone: "warm" },
   { src: "/images/hero/tecton.webp", tone: "warm" },
   { src: "/images/logo-icon.svg", tone: "mark" },
+  { src: "/images/hero/aetherform.webp" },
 ];
-const sectionIds = ["home", ...navLinks.map((link) => link.id), "testimonials", "contact"];
-const sectionNames: Record<string, string> = { insights: "Insights", testimonials: "Client perspectives", home: "The studio", work: "Work", services: "Services", approach: "Approach", about: "About", contact: "Let’s talk" };
+// Document order: the last section whose top has passed the reading line wins.
+const sectionIds = ["home", "work", "services", "approach", "about", "testimonials", "pricing", "contact"];
+const sectionNames: Record<string, string> = { pricing: "Pricing", insights: "Insights", testimonials: "Client perspectives", home: "The studio", work: "Work", services: "Services", approach: "Approach", about: "About", contact: "Let’s talk" };
 const PREVIEW_SHAPE = "polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%)";
 const PREVIEW_HIDDEN = "polygon(7% 100%, 100% 100%, 93% 100%, 0% 100%)";
 
-export default function Navbar({ page = "home" }: { page?: "home" | "about" | "services" | "work" | "approach" | "contact" | "insights" }) {
+export default function Navbar({ page = "home" }: { page?: "home" | "about" | "services" | "work" | "approach" | "contact" | "insights" | "pricing" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(page);

@@ -53,7 +53,11 @@ export default function ContactForm(){
  useEffect(()=>{
   let active=true;
   // Restore the browser-owned draft after hydration, including Strict Mode replay.
-  queueMicrotask(()=>{if(!active)return;try{const stored=sessionStorage.getItem(draftKey);if(stored)setBrief(readDraft(JSON.parse(stored)));}catch{/* Storage may be disabled. */}setReady(true);});
+  queueMicrotask(()=>{if(!active)return;try{const stored=sessionStorage.getItem(draftKey);if(stored)setBrief(readDraft(JSON.parse(stored)));}catch{/* Storage may be disabled. */}
+   // Arriving from a pricing card: start the brief with the chosen package.
+   const chosen=new URLSearchParams(location.search).get("package")?.replace(/[^\w &+/\-]/g,"").slice(0,60);
+   if(chosen)setBrief(previous=>previous.description.trim()?previous:{...previous,description:`I'm interested in the ${chosen} package. `});
+   setReady(true);});
   return()=>{active=false;};
  },[]);
  useEffect(()=>{if(!ready||prepared)return;try{sessionStorage.setItem(draftKey,JSON.stringify(brief));}catch{/* Storage may be disabled. */}},[brief,ready,prepared]);

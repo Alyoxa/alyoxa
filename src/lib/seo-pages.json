@@ -17,6 +17,12 @@
     "description": "Discover custom website development, brand identity, interactive digital experiences, product design, and creative technology services from ALYOXA.",
     "type": "WebPage"
   },
+  "/pricing": {
+    "name": "Pricing",
+    "title": "Website, Branding, Social Media & SEO Pricing | ALYOXA",
+    "description": "Clear USD pricing from ALYOXA: landing pages $399, custom websites from $899, branding from $149, social media from $199/month and SEO from $149.",
+    "type": "WebPage"
+  },
   "/approach": {
     "name": "Approach",
     "title": "Our Design & Development Process | ALYOXA",
