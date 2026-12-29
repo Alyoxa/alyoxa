@@ -125,9 +125,14 @@ export default function Preloader() {
       .to(core, { attr: { r: 70 }, duration: 1.6, ease: "power2.inOut" }, .85)
       .call(() => window.dispatchEvent(new Event(INTRO_START)), [], .12);
 
+    // Preserve the choreography while keeping the first visit under two seconds
+    // once the intro starts, including the bounded wait for hero assets.
+    drawing.timeScale(2.5);
+    exit.timeScale(3);
+
     const heroImages = Array.from(document.querySelectorAll<HTMLImageElement>(".hero__project-media img"));
     const ready = Promise.allSettled([document.fonts.ready, ...heroImages.map((image) => image.decode())]);
-    const deadline = new Promise<void>((resolve) => { assetDeadline = window.setTimeout(resolve, 1800); });
+    const deadline = new Promise<void>((resolve) => { assetDeadline = window.setTimeout(resolve, 800); });
     void Promise.race([ready, deadline]).then(() => {
       if (finished) return;
       assetsReady = true;

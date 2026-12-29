@@ -1,4 +1,4 @@
-// Client stories supplied by Alyoxa. Project links can be added when their case studies are ready.
+// Client stories supplied by Alyoxa. Link only to existing, matching case studies.
 type Testimonial = { id:string; quote:string; focus:string; project:string; country:string; name:string; role:string; projectUrl:string|null };
 export const testimonials: Testimonial[] = [
   {
@@ -9,7 +9,7 @@ export const testimonials: Testimonial[] = [
     "country": "USA",
     "name": "Lisa Smith",
     "role": "Founder / Client",
-    "projectUrl": null
+    "projectUrl": "/work/headed-there-anyway"
   },
   {
     "id": "02",
@@ -19,7 +19,7 @@ export const testimonials: Testimonial[] = [
     "country": "USA",
     "name": "Courtney A. Walsh",
     "role": "Author / Guide",
-    "projectUrl": null
+    "projectUrl": "/work/literary-labor"
   },
   {
     "id": "03",
@@ -39,7 +39,7 @@ export const testimonials: Testimonial[] = [
     "country": "Malaysia",
     "name": "TheoPhilus Bailey",
     "role": "Photographer / Videographer",
-    "projectUrl": null
+    "projectUrl": "/work/photolah"
   },
   {
     "id": "06",
@@ -49,16 +49,16 @@ export const testimonials: Testimonial[] = [
     "country": "Thailand",
     "name": "MoonExe",
     "role": "Founder / Client",
-    "projectUrl": null
+    "projectUrl": "/work/moonexe"
   },
   {
     "id": "07",
     "quote": "Alyoxa made it much easier to present my property online in a way that feels professional and inviting. The website gives the property the visual presence it deserves while keeping the experience simple for potential renters. I really appreciated the attention given to both the design and the details.",
     "focus": "Property Rental Website",
-    "project": "My Lux Property",
+    "project": "My Lux Properties",
     "country": "USA",
     "name": "Susane",
     "role": "Property Owner",
-    "projectUrl": null
+    "projectUrl": "/work/my-lux-properties"
   }
 ];
