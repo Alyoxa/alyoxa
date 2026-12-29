@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import Script from "next/script";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { SiteStructuredData } from "@/components/seo/StructuredData";
 import localFont from "next/font/local";
@@ -65,10 +66,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script id="google-tag-bootstrap" dangerouslySetInnerHTML={{ __html: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        ` }} />
         <script id="alyoxa-intro-bootstrap" dangerouslySetInnerHTML={{ __html: INTRO_BOOTSTRAP }} />
         <noscript><style>{`[data-motion-pending] { visibility: visible !important; animation: none !important; }`}</style></noscript>
       </head>
       <body className={`${satoshi.variable} antialiased`}>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-532H9XZJ"
+          strategy="afterInteractive"
+        />
         <SiteStructuredData />
         {children}
         <PageTransition />
